@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Where float32 drift comes from in incremental VQS interpolation</title>
+  <meta name="description" content="An independent study of VQS Transformation with an Incremental Approach: a reproduction of its float32 test and a sealed extension on where the drift comes from, with a viewer for the measured key-frame pairs.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="masthead-title">Incremental VQS drift study</p>
+    <p class="masthead-source">An independent study of "VQS Transformation with an Incremental Approach" (Xin Li, GameOn-Asia 2007)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check the connection and try again; nothing on this page is computed without them.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <div class="split">
+        <section class="lead" aria-labelledby="question">
+          <h1 id="question">Where does float32 drift come from when key frames are interpolated step by step?</h1>
+          <p class="intro">A VQS transform moves a mesh by a translation vector (V), a rotation quaternion (Q) and a uniform scale (S). Between two key frames, the paper computes a few constants once, then updates each vertex with 9 multiplications and 9 additions per step.</p>
+
+          <h2>What the paper showed</h2>
+          <p>Its float32 test (Section 5: 200 random key-frame pairs, 200 vertices each, 100 steps) compares this incremental path with the standard Lerp, Slerp and scale path, and reports an average distance error below 1.0E-05 and a maximum below 1.0E-04.</p>
+
+          <h2 id="found">What we found: vertices in [-999, 999], 50 pairs, 100 steps</h2>
+          <p class="sub">We asked whether the drift comes from rounding the per-pair constants once or the vertices at every step, by moving one of the two to float64 at a time.</p>
+          <ul class="claims" aria-labelledby="found">
+            <li data-claim="C1"></li>
+            <li data-claim="C2"></li>
+            <li data-claim="C3"></li>
+          </ul>
+          <p class="lead-link"><a href="#method">How the paper's method works</a></p>
+        </section>
+
+        <section class="sheet" id="sheet" aria-labelledby="sheet-title">
+          <div class="sheet-head">
+            <h2 id="sheet-title">The 50 measured key-frame pairs</h2>
+            <p class="mode">Replay of saved outputs from the sealed run; every value is read from its saved arrays.</p>
+          </div>
+          <div class="controls">
+            <fieldset class="segmented">
+              <legend>Vertex box</legend>
+              <input type="radio" name="box" id="box-box999" value="box999" checked><label for="box-box999">[-999, 999], primary</label>
+              <input type="radio" name="box" id="box-box1" value="box1"><label for="box-box1">[-1, 1]</label>
+            </fieldset>
+            <fieldset class="segmented">
+              <legend>Steps between the keys</legend>
+              <input type="radio" name="steps" id="steps-100" value="100" checked><label for="steps-100">100</label>
+              <input type="radio" name="steps" id="steps-400" value="400"><label for="steps-400">400</label>
+              <input type="radio" name="steps" id="steps-1600" value="1600"><label for="steps-1600">1,600</label>
+            </fieldset>
+            <div class="pair-picker">
+              <label for="pair">Pair</label>
+              <select id="pair"></select>
+              <button type="button" id="prev" class="quiet" aria-label="Previous pair">Previous</button>
+              <button type="button" id="next" class="quiet" aria-label="Next pair">Next</button>
+            </div>
+          </div>
+
+          <figure class="strip" aria-labelledby="strip-caption">
+            <div class="scroll-region" role="region" aria-label="Decade strip of the 50 pairs" tabindex="0">
+              <svg id="strip" viewBox="0 0 640 244" role="img" aria-labelledby="strip-desc"><desc id="strip-desc">Loading</desc></svg>
+            </div>
+            <figcaption id="strip-caption">Each dot is one pair at log10(e_C / e_A); a dot left of zero means float64 constants drifted less than float32. The lower row shows the control, log10(e_B / e_A), and red marks the selected pair.</figcaption>
+          </figure>
+
+          <div id="result" class="result" aria-live="polite">
+            <h3 id="result-title">Pair</h3>
+            <div class="scroll-region" role="region" aria-label="Timing chart of the selected pair" tabindex="0">
+              <svg id="timing" viewBox="0 0 640 108" role="img" aria-labelledby="timing-desc"><desc id="timing-desc">Loading</desc></svg>
+            </div>
+            <div class="scroll-region" role="region" aria-label="Errors of the selected pair" tabindex="0">
+              <table class="ledger">
+                <caption>Error e per arm: the median over the pair's 200 vertices of the paper's relative distance error, against a float64 standard path</caption>
+                <thead><tr><th scope="col">Arm</th><th scope="col">Kept in float64</th><th scope="col" class="num">Error e</th><th scope="col" class="num">Against arm A, decades</th></tr></thead>
+                <tbody id="ledger-body"></tbody>
+              </table>
+            </div>
+            <p id="compare" class="compare"></p>
+            <p id="verdict" class="verdict"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="export" class="primary">Export pair report</button>
+            <button type="button" id="play" class="quiet">Flip through the pairs</button>
+            <p id="playstate" class="playstate" aria-live="polite">Not playing</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="disclosures">
+        <details id="about-app">
+          <summary>About this application</summary>
+          <div class="panel">
+            <p>It replays saved outputs. The only arithmetic done in the browser is the ratio of two saved errors and its log10. For each of the 6 settings (two vertex boxes, three step counts) it holds the error of each pair in each of the four arms, read from the run's saved per-vertex arrays by a build script that stops unless the separate validation passed and the input hashes match. A second script compares every projected value back to those arrays before the site is built.</p>
+            <p>The pair shown first is the one whose ratio is closest to the median at the primary setting. Your last setting and pair are kept in this browser's storage when storage is available.</p>
+            <p>The export is a JSON pair report: the pair's four errors, its two ratios, the data sha256 and the claim ids. From the package root, <code>python3 website/tools/check_export.py &lt;file&gt;</code> checks it against the saved arrays.</p>
+          </div>
+        </details>
+
+        <details id="method">
+          <summary>The paper and its method</summary>
+          <div class="panel">
+            <p>A VQS transform is a translation v, a unit quaternion q and a uniform scale s, applied to a vertex r as s(q r q<sup>-1</sup>) + v. The standard way to move between two key frames is to interpolate each part separately at every frame: Lerp for v, Slerp for q and an exponential curve for s, then apply the full transform.</p>
+            <p>The paper's incremental approach (its equations E.3-1 to E.3-5) fixes the step count first. Per key-frame pair it computes a constant 3 by 3 matrix Mc, which applies one step's rotation and scale, and two translation terms V0 and Vc. Each step is then r<sub>k+1</sub> = Mc r<sub>k</sub> + V<sub>k</sub> and V<sub>k+1</sub> = V<sub>k</sub> + Vc, which is 9 multiplications and 9 additions per vertex. The Lerp, Slerp and exponential scale come out of the recurrence without being evaluated.</p>
+            <p>In the recurrence, the constants are rounded once and reused at every step, while the vertex is rounded again at every step. The paper's float32 test measures how far the result drifts from the standard path; it does not separate the two sources.</p>
+          </div>
+        </details>
+
+        <details id="reproduction">
+          <summary>Reproduction: how close we came</summary>
+          <div class="panel">
+            <p>No code was released, so we reimplemented the direct transform and the incremental recurrence in numpy from the paper's equations and reran its float32 test at the paper's size on a development seed.</p>
+            <h3 id="repro-setting">Development seed: 200 pairs, 200 vertices, 100 steps</h3>
+            <ul class="claims" aria-labelledby="repro-setting">
+              <li data-claim="C13"></li>
+              <li data-claim="C14"></li>
+            </ul>
+            <p class="note">The per-pair medians used in the extension are not moved by these few vertices.</p>
+            <h3 id="ops-setting">Operation count: one vertex, one step</h3>
+            <ul class="claims" aria-labelledby="ops-setting">
+              <li data-claim="C15"></li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="extension">
+          <summary>Extension, by setting</summary>
+          <div class="panel">
+            <p>The extension runs four arms on the same 50 key-frame pairs of 200 vertices each, drawn from an evaluation seed after the protocol was sealed. Arm A keeps everything in float32, as the paper did. Arm B moves only the vertex state to float64. Arm C moves only the constants Mc, V0 and Vc to float64. Arm D keeps everything in float64 and checks the reimplementation.</p>
+            <h3 id="ext-primary">Primary test: vertices in [-999, 999], 100 steps</h3>
+            <ul class="claims" aria-labelledby="ext-primary">
+              <li data-claim="C4"></li>
+              <li data-claim="C5"></li>
+            </ul>
+            <h3 id="ext-long">Longer runs: vertices in [-999, 999], 400 and 1,600 steps</h3>
+            <ul class="claims" aria-labelledby="ext-long">
+              <li data-claim="C9"></li>
+            </ul>
+            <h3 id="ext-growth">Error growth: vertices in [-999, 999], 100 to 1,600 steps</h3>
+            <ul class="claims" aria-labelledby="ext-growth">
+              <li data-claim="C11"></li>
+            </ul>
+            <h3 id="ext-small">Vertices near the origin: [-1, 1], 100, 400 and 1,600 steps</h3>
+            <ul class="claims" aria-labelledby="ext-small">
+              <li data-claim="C10"></li>
+            </ul>
+            <h3 id="ext-mech">Mechanism check: both vertex boxes, 100 steps</h3>
+            <ul class="claims" aria-labelledby="ext-mech">
+              <li data-claim="C12"></li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="checks">
+          <summary>Checks on the sealed run</summary>
+          <div class="panel">
+            <h3 id="checks-floor">Float64 floor: all 6 settings</h3>
+            <ul class="claims" aria-labelledby="checks-floor">
+              <li data-claim="C6"></li>
+            </ul>
+            <h3 id="checks-repeat">Validation and rerun: the whole sealed run</h3>
+            <ul class="claims" aria-labelledby="checks-repeat">
+              <li data-claim="C7"></li>
+              <li data-claim="C8"></li>
+              <li data-claim="C16"></li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="limits">
+          <summary>Methods and limits</summary>
+          <div class="panel">
+            <ul class="plain">
+              <li>Everything ran on one laptop CPU with numpy. GPU float32, fused multiply-add and other hardware were not tested; their float32 results may differ in the last bit.</li>
+              <li>The key frames and vertices are synthetic, in the paper's ranges. Three choices the paper leaves open are ours: the vertex distribution, a random angle for each key frame, and pooling over pairs. The result holds for our reimplementation, not for the author's code, which was not released.</li>
+              <li>The hypothesis was written after a development-seed run and before the evaluation seed was drawn. The protocol, runner and tests were sealed before the run.</li>
+              <li>The extension's reference is our float64 standard path.</li>
+              <li>The 50-pair cohort was sized for the primary endpoint; it is too small for the precision floor of 0.15 decades at 400 and 1,600 steps.</li>
+              <li>The mechanism check comes from one run and was not recomputed by the validator.</li>
+              <li>No wall-clock speed was measured; the operation count is a count of multiplications and additions.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="evidence">
+          <summary>Evidence for each claim</summary>
+          <div class="panel">
+            <p>Each claim is listed with its evidence label and the files behind it, as paths relative to the package root.</p>
+            <ul id="evidence-list" class="evidence"></ul>
+          </div>
+        </details>
+
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <div class="panel">
+            <ul class="plain">
+              <li>Paper: Xin Li, "VQS Transformation with an Incremental Approach", GameOn-Asia 2007 proceedings, <a href="https://www.eurosis.org/cms/files/conf/gameon-asia/gameon-asia2007/R-SESSION/G1.pdf">PDF at EUROSIS</a>. No license is stated; the PDF is not redistributed here.</li>
+              <li>Code and data: our own numpy reimplementation and synthetic key frames; no code or data were released with the paper.</li>
+              <li>Design review: the Unslop checklist by Damir Sokolovsky, CC BY 4.0.</li>
+              <li>Type: Athelas and Avenir as installed with macOS, with system fallbacks; no font files are shipped.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "VQS Transformation with an Incremental Approach" (Xin Li, GameOn-Asia 2007); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

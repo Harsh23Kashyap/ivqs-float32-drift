@@ -1,0 +1,10 @@
+{"started": "2026-12-02T07:56:21+0530", "finished": "2026-12-02T07:56:25+0530", "returncode": 1, "timed_out": false, "seconds": 3.619}
+main())
+             ~~~~^^
+  File "./scripts/run_extension.py", line 89, in main
+    with open_new(os.path.join(PACKAGE, "results", "extension-run.json")) as f:
+         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./scripts/../src/guard.py", line 20, in open_new
+    return open(path, mode)
+FileExistsError: [Errno 17] File exists: './results/extension-run.json'
+

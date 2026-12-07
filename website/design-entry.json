@@ -1,0 +1,9 @@
+{
+ "slug": "ivqs-float32-drift",
+ "institution": "DigiPen Institute of Technology",
+ "area": "computer animation: float32 drift of incremental VQS key-frame interpolation",
+ "accent": "#cc1133",
+ "type_pairing": "Athelas headings / Avenir text, labels and controls",
+ "archetype": "exposure sheet split: question, the paper's float32 test and our finding on the left, the sheet of 50 measured key-frame pairs on the right",
+ "signature": "timing chart: the selected key-frame pair drawn as an animator's timing chart, key 0 and key 1 circled at the ends with in-between ticks spaced by the step count"
+}

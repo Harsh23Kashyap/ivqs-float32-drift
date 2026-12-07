@@ -1,0 +1,5 @@
+# Structural numbers in page text that are not results
+# year of the paper's proceedings (GameOn-Asia 2007)
+2007
+# license version in the credits (CC BY 4.0)
+4.0

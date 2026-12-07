@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T07:44:49+0530",
+ "files": {
+  "PROTOCOL.md": "c8ca132b21b0cfbc5683b7f9d1667e94265914ac22ab468a52d4a94f1d312404",
+  "environment/pyproject.toml": "ae57be694ae101bddf022456f29a6a75f7af0cd5fcb6831dd2bb47ba47731337",
+  "environment/uv.lock": "6d310d9475e7f165f5525c2a65fb924cf4209db3047b68aaa3bd7b673dd0e8f8",
+  "scripts/run_extension.py": "f69698cb819bfdb379580468b9fa2e9ccc0f47fe7b529a1599c4aedc7a04c321",
+  "src/factorial.py": "f089990d3c913a676876d268baf1e829ea41d81fb4d37e8b43e39c8a3e2916c6",
+  "src/guard.py": "bf7c6dc5994d1470878f2f2fa38049b9729994337ca178371bd53da930d02f58",
+  "src/ivqs.py": "325b9290470ff26c2807964a92c11fc1c6d8d0b9334731bd908cdbdba604b10b",
+  "tests/test_ivqs.py": "a55a0001d3e87346fed17ce941a6221279526d3227c284ceb1749097aecc989c",
+  "tests/test_runner.py": "be9a1039fe069e94843c506c98fbbc541187aaf33aab4618dda38613ab3dcf49"
+ }
+}

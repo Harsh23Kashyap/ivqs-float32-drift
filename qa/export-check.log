@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/vqs-drift-pair-5-box999-n100.json"
+exit 0
+export check PASS: pair 5 of box999-n100, 4 arm errors match the saved outputs, claims C1, C2, C3, C5, C7
+

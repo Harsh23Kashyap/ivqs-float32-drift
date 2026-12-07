@@ -1,0 +1,148 @@
+{
+ "pairs": [
+  {
+   "name": "light text on sheet",
+   "fg": "#1f2326",
+   "bg": "#f5f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light text on card",
+   "fg": "#1f2326",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary text on sheet",
+   "fg": "#454c51",
+   "bg": "#f5f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on sheet",
+   "fg": "#5c6469",
+   "bg": "#f5f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on card",
+   "fg": "#5c6469",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light key pencil text on sheet",
+   "fg": "#cc1133",
+   "bg": "#f5f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light key pencil text on card",
+   "fg": "#cc1133",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light button text on key pencil",
+   "fg": "#ffffff",
+   "bg": "#cc1133",
+   "kind": "text"
+  },
+  {
+   "name": "light chart dots and axis on card",
+   "fg": "#6f777c",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light control border on card",
+   "fg": "#6f777c",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light selected dot on card",
+   "fg": "#cc1133",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on sheet",
+   "fg": "#1f2326",
+   "bg": "#f5f6f3",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on sheet",
+   "fg": "#e6e9e6",
+   "bg": "#16191b",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on card",
+   "fg": "#e6e9e6",
+   "bg": "#1d2124",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary text on sheet",
+   "fg": "#bcc3bf",
+   "bg": "#16191b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on sheet",
+   "fg": "#9ba39f",
+   "bg": "#16191b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on card",
+   "fg": "#9ba39f",
+   "bg": "#1d2124",
+   "kind": "text"
+  },
+  {
+   "name": "dark key pencil text on sheet",
+   "fg": "#f2737f",
+   "bg": "#16191b",
+   "kind": "text"
+  },
+  {
+   "name": "dark key pencil text on card",
+   "fg": "#f2737f",
+   "bg": "#1d2124",
+   "kind": "text"
+  },
+  {
+   "name": "dark button text on key pencil",
+   "fg": "#16191b",
+   "bg": "#f2737f",
+   "kind": "text"
+  },
+  {
+   "name": "dark chart dots and axis on card",
+   "fg": "#8d9591",
+   "bg": "#1d2124",
+   "kind": "ui"
+  },
+  {
+   "name": "dark control border on card",
+   "fg": "#8d9591",
+   "bg": "#1d2124",
+   "kind": "ui"
+  },
+  {
+   "name": "dark selected dot on card",
+   "fg": "#f2737f",
+   "bg": "#1d2124",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on sheet",
+   "fg": "#e6e9e6",
+   "bg": "#16191b",
+   "kind": "ui"
+  }
+ ]
+}

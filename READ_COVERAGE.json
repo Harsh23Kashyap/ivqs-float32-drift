@@ -1,0 +1,45 @@
+{
+  "paper": {
+    "title": "VQS Transformation with an Incremental Approach",
+    "version": "GameOn-Asia 2007 proceedings PDF (EUROSIS, session R, paper G1); no DOI",
+    "url": "https://www.eurosis.org/cms/files/conf/gameon-asia/gameon-asia2007/R-SESSION/G1.pdf",
+    "pdf_sha256": "44a6e560f1cb85055f148a167035742422385b11f70aaaba0f04c8551502b223"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 VQS Interpolation",
+    "3 Incremental VQS interpolation",
+    "4 Implementation",
+    "5 Error analysis",
+    "6 Conclusion",
+    "References"
+  ],
+  "pages_total": 4,
+  "pages_read": 4,
+  "pages_skimmed": 0,
+  "figures_total": 3,
+  "figures_inspected": [
+    "Figure 2-1: linear and exponential scaling, 0.1 to 10 in 100 steps (page image, page 1)",
+    "Figure 5-1: maximum component errors per interpolation step (page image, page 4)",
+    "Figure 5-2: maximum and average distance errors per interpolation step (page image, page 4)",
+    "List 4-1: iVQS class definition (text, page 3)",
+    "List 5-1: error analysis pseudocode (text, page 4)"
+  ],
+  "code": {
+    "repo": "none released",
+    "commit": "",
+    "license": "none (no code released; the mechanism will be reimplemented from equations E.3-1 to E.3-5)",
+    "files_read": []
+  },
+  "excluded": [],
+  "open_questions": [
+    "Section 5 gives no range or distribution for the 200 random vectors.",
+    "The paper does not say whether the per-step maximum is taken over all 200 VQS pairs or per pair and then aggregated.",
+    "The paper does not say how the rotation range [1 to 89 degrees] maps to quaternions: as the angle of each key frame, or as the angle between q0 and qn.",
+    "The text says all maximum errors stay below 0.01 percent (1.0E-04), but the maximum curve in Figure 5-2 ends near 1.0E-04 at step 101, so the margin cannot be read from the plot.",
+    "In the Figure 5-2 legend, Maximum is dashed and Average is solid, but the higher plotted curve looks solid; the line styles may be swapped.",
+    "The paper gives no random seed, compiler or hardware for the float32 test."
+  ]
+}

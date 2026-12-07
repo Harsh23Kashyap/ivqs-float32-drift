@@ -1,0 +1,163 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "ivqs-drift-sheet"
+ ],
+ "steps": [
+  {
+   "name": "choose pair 12",
+   "actions": [
+    {
+     "select": [
+      "#pair",
+      "11"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result-title",
+      "^Pair 12, vertices in \\[-999, 999\\], 100 steps$"
+     ]
+    },
+    {
+     "text": [
+      "#ledger-body",
+      "Arm C"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "next pair",
+   "actions": [
+    {
+     "click": "#next"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result-title",
+      "^Pair 13,"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "switch to the small vertex box",
+   "actions": [
+    {
+     "click": "label[for=box-box1]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result-title",
+      "\\[-1, 1\\]"
+     ]
+    },
+    {
+     "text": [
+      "#verdict",
+      "mixed"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "switch to 1,600 steps",
+   "actions": [
+    {
+     "click": "label[for=steps-1600]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result-title",
+      "1,600 steps$"
+     ]
+    },
+    {
+     "text": [
+      "#timing-desc",
+      "every 16th in-between"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pick a pair from the strip",
+   "actions": [
+    {
+     "click": "#strip .dots circle"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result-title",
+      "^Pair \\d+,"
+     ]
+    },
+    {
+     "count": [
+      "#strip circle.dot.sel",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the extension disclosure",
+   "actions": [
+    {
+     "click": "#extension summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#extension [data-claim=C10] .claim-text"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "^Paused$"
+    ]
+   }
+  ]
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "export": {
+  "trigger": "#export",
+  "before": [
+   {
+    "select": [
+     "#pair",
+     "4"
+    ]
+   }
+  ],
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 8
+}

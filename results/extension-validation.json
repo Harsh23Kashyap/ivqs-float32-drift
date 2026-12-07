@@ -1,0 +1,600 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/box1-n100-A-final.npy": "d2c18751f8dec683654eb6f4c60948e3c058f00785a588db57bed84125023359",
+  "results/extension/box1-n100-A-sigma_d.npy": "83216f82218edd4f4d9479ed488600bfcc0acfce4071e138e7da86cfc57791d9",
+  "results/extension/box1-n100-B-final.npy": "d571f0a7b25458dcd29e86e89d3d6d0e8e6061219ae429ac4ca80cc3f3566829",
+  "results/extension/box1-n100-B-sigma_d.npy": "c5e088f6ed254f6dcee4cff13b3fe5b9df1b42aabf6d650b263123ebcca3104b",
+  "results/extension/box1-n100-C-final.npy": "a9a46e5d594648f3dfec04f7a69ba1cc3c58625b1b7c58293e876f6ab0ff1ad1",
+  "results/extension/box1-n100-C-sigma_d.npy": "91ed3da201e43152473355baa2c7cd620d4613a6c92f4c80c6ec180403785e7a",
+  "results/extension/box1-n100-D-final.npy": "16ba9948ffcc4d7fe3dcfd5cffe404a375e5fb7dfdb4e0caa5babad849a18add",
+  "results/extension/box1-n100-D-sigma_d.npy": "9c4f1016927c6f999b4c01d2d18b5c2da4df189bb612f51026dee253ca9a0b90",
+  "results/extension/box1-n100-ref.npy": "037c8562dd9c69e6f89cef305cb520270826a4eba9d5d8dfc988b402f492f5b2",
+  "results/extension/box1-n1600-A-final.npy": "1d0ade9e184cc9069a5269dd43b60225795e8f58f73da558400be36f488dca41",
+  "results/extension/box1-n1600-A-sigma_d.npy": "4277e3028ee1914e47f062d13c679d46c371bcf34ce1d4ba45ae1f5c565eb5de",
+  "results/extension/box1-n1600-B-final.npy": "a3141489a614573c3b4227790eda57a636db7c74ad6532a9ec6995b93f029b6c",
+  "results/extension/box1-n1600-B-sigma_d.npy": "a5cdf61b579ccd4c733549001535261b3a24223e7507585ed6513c4c4311e1b2",
+  "results/extension/box1-n1600-C-final.npy": "c07e63a444cee39ceb94264a73a2d62aa41d6f848c1b8084c48d13b8b2ee1651",
+  "results/extension/box1-n1600-C-sigma_d.npy": "4490061124912deba3c4799859a9f8abd6dcd2dc39f66381a0530935c0c157ec",
+  "results/extension/box1-n1600-D-final.npy": "9736edbc80144ccb70ef303e40713c28e53340c5deeed2a433ea58250f4fec65",
+  "results/extension/box1-n1600-D-sigma_d.npy": "bb81525ee00b0cf5946771542a575e654c57c9f5879489e8793ef30e6704315a",
+  "results/extension/box1-n1600-ref.npy": "037c8562dd9c69e6f89cef305cb520270826a4eba9d5d8dfc988b402f492f5b2",
+  "results/extension/box1-n400-A-final.npy": "4cdfaa5f390173a62ad1383934f78f7482b98e25b4beca21a417f6e586b90e4c",
+  "results/extension/box1-n400-A-sigma_d.npy": "ec00f823b0be22f5038ec32245a263ae0f4b03df914c07dcb75011e901f0192e",
+  "results/extension/box1-n400-B-final.npy": "ed9611b8124f0352d03f4ba8e05b2f623ee761fbfa4ede3510580f2c1fba888a",
+  "results/extension/box1-n400-B-sigma_d.npy": "a167bcc19a30f7a8434b01ed16a6a9ebbe4d69a4fa77484d3766352807c10513",
+  "results/extension/box1-n400-C-final.npy": "7210da0544d5686ae7a4ac1798a5322e343b4412f79d99ef1ea6f7fc34f2b02b",
+  "results/extension/box1-n400-C-sigma_d.npy": "3badc2c8935dc68977819016de50f029fd6ebee6f90e6f9e64146c6857055ef0",
+  "results/extension/box1-n400-D-final.npy": "0af333e4c487905694fd412e3acda867f9f9dc71d1f94078460ebf3619ad7545",
+  "results/extension/box1-n400-D-sigma_d.npy": "edb47e30b9691f2a748202230a51942d185220ceec6e6d3bf8dad91a07e4ef6d",
+  "results/extension/box1-n400-ref.npy": "037c8562dd9c69e6f89cef305cb520270826a4eba9d5d8dfc988b402f492f5b2",
+  "results/extension/box999-n100-A-final.npy": "84269eb96431d52e21c36f95b79fa1acc5c53c7be1e9aaddd64d44198adbdfc2",
+  "results/extension/box999-n100-A-sigma_d.npy": "53fe6ac61ef546f0b2a9c37dc97a32b0aedb910036dbdda1e1c100d8e8862431",
+  "results/extension/box999-n100-B-final.npy": "af020a5aff4e8c77fdf985d8b126115a5327a35bd4ce714e017dff811eee9487",
+  "results/extension/box999-n100-B-sigma_d.npy": "12c5b70378306d6856abca5b5e1f165db90465c6c1d0d26b5d8d0deda9fc75bd",
+  "results/extension/box999-n100-C-final.npy": "ba597c9100aa3ef21be3602f0df8b5b6b6cee653eb1e6cb275561044600dcc8d",
+  "results/extension/box999-n100-C-sigma_d.npy": "806d0f08341649a7c1767cc92d3dd9cb69aa1d2757843e7200c0cecbaee3a2bf",
+  "results/extension/box999-n100-D-final.npy": "b34a4295f23b363e0181156e031e58030e1bb2869eaff719ad6ed66b9a40fdf6",
+  "results/extension/box999-n100-D-sigma_d.npy": "0fd3c8414b69b9c79915259f61bd3baf425006155d5cde290b1c933886d42ff5",
+  "results/extension/box999-n100-ref.npy": "b4a5f2aa579f11c137009d024ef905e500bc81d1d7b20111c41488e2cb3f2983",
+  "results/extension/box999-n1600-A-final.npy": "75626a1b98ee31d2dcf812d62443ac3b302c04af5c6cb8b4e4467282fe25fa98",
+  "results/extension/box999-n1600-A-sigma_d.npy": "0a469adece736582a000030fd439f72b528b03f89ce67a86819e48b8609bd732",
+  "results/extension/box999-n1600-B-final.npy": "141584f87fc6215fb7d4b7191f59e78f845713dea249d71bb7b7c3830ac90380",
+  "results/extension/box999-n1600-B-sigma_d.npy": "0771616c4e5a30cdcad74a1a4953c2d1e0db33f5a416cc0e21ff3a3304c21655",
+  "results/extension/box999-n1600-C-final.npy": "240ae5e9f6dc3212aa777c3127cf1b2a91877f3075659d2c0be8d1c227c22aab",
+  "results/extension/box999-n1600-C-sigma_d.npy": "8b2963e6ecf558a09152f75051f40454c58afb57d989cffcf0c94f990cf7c9ab",
+  "results/extension/box999-n1600-D-final.npy": "fe081dc5385ead10a3fc0998a33817d11a231190b55e3664296bc4837edb4fbc",
+  "results/extension/box999-n1600-D-sigma_d.npy": "beb099fac30816cf5df8d60ebd97bebd2cbad8b12ef1e9f39ef0f78af6f723ad",
+  "results/extension/box999-n1600-ref.npy": "b4a5f2aa579f11c137009d024ef905e500bc81d1d7b20111c41488e2cb3f2983",
+  "results/extension/box999-n400-A-final.npy": "5fe5d1e24f845932fdc0cdbf1cc9ef1e608c1aad1a8321092ed89d426098fc26",
+  "results/extension/box999-n400-A-sigma_d.npy": "c1bc5aac83653afb946130d471f25ef1008634ab97ec905ac05ef20e125ce28b",
+  "results/extension/box999-n400-B-final.npy": "3bfa1465427382316d0e14d8ad37247ec02aab6be6a589b01c87dc07307a55c3",
+  "results/extension/box999-n400-B-sigma_d.npy": "348e0970fb0ececb2c328a767f86122df3d531c51515fdb41233c65d91522876",
+  "results/extension/box999-n400-C-final.npy": "3c39969f29f137287bdcf372d5306f0c243bed2a49cb8285638c4fa8d029507a",
+  "results/extension/box999-n400-C-sigma_d.npy": "ac18dc452822c379f5bbda951d7491761442d0230e62a58701eaa8a678115276",
+  "results/extension/box999-n400-D-final.npy": "21151f78e2e560d5904a3c575e5fc88e358a534b9fc291e4d7d56eb5deb09b5b",
+  "results/extension/box999-n400-D-sigma_d.npy": "587aa90ac38dac002a20bebaeff6fe99a2a72eb427fba8462e3fbf3e5a49967d",
+  "results/extension/box999-n400-ref.npy": "b4a5f2aa579f11c137009d024ef905e500bc81d1d7b20111c41488e2cb3f2983",
+  "results/extension/summary.json": "30da2180e5989ab506b6838ae42137a7cd778e5870944b421f772b520fca9935",
+  "PROTOCOL.md": "c8ca132b21b0cfbc5683b7f9d1667e94265914ac22ab468a52d4a94f1d312404",
+  "results/extension-run.json": "8551db0b0408b9e1618249a40e1bcf2964dbf844e4321360c1e16f3539d614e8",
+  "results/freeze.json": "35db886f7302f5444c7338d80e000d29c0b22d45dd9fa69ea8805ccd588bc1c2",
+  "results/receipt-extension.json.gz": "67e37a399c560f20b01579ec3ea9ebe05b88c9503ee769e3fecda0337c4663c3"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort settings match PROTOCOL.md (seed 20261202, 50 pairs, 200 vertices, steps 100/400/1600)",
+   "ok": true,
+   "detail": "eval_seed=20261202, pairs=50, vertices=200, steps=[100, 400, 1600]"
+  },
+  {
+   "name": "54 arrays have the protocol shapes, the arm's state dtype (A, C float32; B, D, ref float64) and finite values",
+   "ok": true,
+   "detail": "54 arrays; bad: []"
+  },
+  {
+   "name": "sigma_d recomputed from final and reference positions matches the saved sigma_d in 24 of 24 arrays",
+   "ok": true,
+   "detail": "max relative difference over 24 x 10,000 values: 0.000e+00 (tolerance 1e-9)"
+  },
+  {
+   "name": "same pairs and vertices at every step count: the float64 reference at t = 1 agrees across 100, 400 and 1,600 steps",
+   "ok": true,
+   "detail": "max difference relative to the largest coordinate: 0.000e+00 (tolerance 1e-12)"
+  },
+  {
+   "name": "box999-n100 log10_C_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -1.052568599005 [-1.171025364883, -0.895305465200]; reported -1.0525685990054527 [-1.1710253648827507, -0.8953054651999972]"
+  },
+  {
+   "name": "box999-n100 log10_B_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.000943578218 [-0.004256711236, 0.004345169309]; reported -0.0009435782180450966 [-0.0042567112359978, 0.004345169308927456]"
+  },
+  {
+   "name": "box999-n100 sign count e_C < e_A and e_C > e_A matches, and below + above + ties = 50",
+   "ok": true,
+   "detail": "recomputed 50 below, 0 above; reported 50, 0"
+  },
+  {
+   "name": "box999-n100 median per-pair e of arms A to D matches",
+   "ok": true,
+   "detail": "recomputed {'A': 5.1401464348277085e-06, 'B': 5.005623162375005e-06, 'C': 3.9847606076468753e-07, 'D': 7.171039239243456e-15}"
+  },
+  {
+   "name": "box999-n100 arm D floor: median e_A / median e_D at least 1e6",
+   "ok": true,
+   "detail": "ratio 7.168e+08"
+  },
+  {
+   "name": "box999-n100 arm A curve: 20 checkpoints at n/20 spacing, last checkpoint equals pooled max and mean sigma_d at step n",
+   "ok": true,
+   "detail": "last reported max 8.838270790534343e-05, recomputed 8.838270790534343e-05"
+  },
+  {
+   "name": "box999-n400 log10_C_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -1.035328033776 [-1.166819696279, -0.854933583091]; reported -1.0353280337757167 [-1.1668196962792807, -0.8549335830906589]"
+  },
+  {
+   "name": "box999-n400 log10_B_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.000827929572 [-0.003253404317, 0.002305195541]; reported -0.0008279295720103956 [-0.0032534043172140694, 0.0023051955407448763]"
+  },
+  {
+   "name": "box999-n400 sign count e_C < e_A and e_C > e_A matches, and below + above + ties = 50",
+   "ok": true,
+   "detail": "recomputed 50 below, 0 above; reported 50, 0"
+  },
+  {
+   "name": "box999-n400 median per-pair e of arms A to D matches",
+   "ok": true,
+   "detail": "recomputed {'A': 1.5027644957044772e-05, 'B': 1.4457799016777178e-05, 'C': 1.2303839056952672e-06, 'D': 4.0053728582886737e-14}"
+  },
+  {
+   "name": "box999-n400 arm D floor: median e_A / median e_D at least 1e6",
+   "ok": true,
+   "detail": "ratio 3.752e+08"
+  },
+  {
+   "name": "box999-n400 arm A curve: 20 checkpoints at n/20 spacing, last checkpoint equals pooled max and mean sigma_d at step n",
+   "ok": true,
+   "detail": "last reported max 0.0002871191219764356, recomputed 0.0002871191219764356"
+  },
+  {
+   "name": "box999-n1600 log10_C_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -1.032832191022 [-1.239242246903, -0.880367243441]; reported -1.0328321910223548 [-1.2392422469030036, -0.8803672434409191]"
+  },
+  {
+   "name": "box999-n1600 log10_B_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.001092977818 [-0.005149347144, 0.000166558764]; reported -0.0010929778177389189 [-0.005149347143762071, 0.0001665587641891067]"
+  },
+  {
+   "name": "box999-n1600 sign count e_C < e_A and e_C > e_A matches, and below + above + ties = 50",
+   "ok": true,
+   "detail": "recomputed 50 below, 0 above; reported 50, 0"
+  },
+  {
+   "name": "box999-n1600 median per-pair e of arms A to D matches",
+   "ok": true,
+   "detail": "recomputed {'A': 6.264103058859584e-05, 'B': 6.319139576702108e-05, 'C': 5.484704994638368e-06, 'D': 1.3466896309520389e-13}"
+  },
+  {
+   "name": "box999-n1600 arm D floor: median e_A / median e_D at least 1e6",
+   "ok": true,
+   "detail": "ratio 4.651e+08"
+  },
+  {
+   "name": "box999-n1600 arm A curve: 20 checkpoints at n/20 spacing, last checkpoint equals pooled max and mean sigma_d at step n",
+   "ok": true,
+   "detail": "last reported max 0.003590331273172161, recomputed 0.003590331273172161"
+  },
+  {
+   "name": "box999 arm A growth slope 100-400 (two-point, per pair): median and 95% interval match",
+   "ok": true,
+   "detail": "recomputed 0.819308267207 [0.676949044517, 1.012912748883]; reported 0.8193082672066834 [0.6769490445171579, 1.012912748883458]"
+  },
+  {
+   "name": "box999 arm A growth slope 400-1600 (two-point, per pair): median and 95% interval match",
+   "ok": true,
+   "detail": "recomputed 0.994245132615 [0.714992438757, 1.108439639897]; reported 0.9942451326145577 [0.7149924387566198, 1.1084396398972993]"
+  },
+  {
+   "name": "box999 arm A growth slope 100-1600 (two-point, per pair): median and 95% interval match",
+   "ok": true,
+   "detail": "recomputed 0.946173811656 [0.854899308077, 1.011686339822]; reported 0.9461738116560467 [0.854899308077357, 1.0116863398223033]"
+  },
+  {
+   "name": "box1-n100 log10_C_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.483374665765 [-0.575028151640, -0.313137117546]; reported -0.4833746657654763 [-0.5750281516398693, -0.3131371175459412]"
+  },
+  {
+   "name": "box1-n100 log10_B_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.001353453267 [-0.016717253563, 0.009906504765]; reported -0.0013534532670904293 [-0.01671725356325168, 0.009906504765110666]"
+  },
+  {
+   "name": "box1-n100 sign count e_C < e_A and e_C > e_A matches, and below + above + ties = 50",
+   "ok": true,
+   "detail": "recomputed 47 below, 3 above; reported 47, 3"
+  },
+  {
+   "name": "box1-n100 median per-pair e of arms A to D matches",
+   "ok": true,
+   "detail": "recomputed {'A': 4.723537613485811e-06, 'B': 4.540586214188353e-06, 'C': 1.4461257276271037e-06, 'D': 8.834915925915659e-15}"
+  },
+  {
+   "name": "box1-n100 arm D floor: median e_A / median e_D at least 1e6",
+   "ok": true,
+   "detail": "ratio 5.346e+08"
+  },
+  {
+   "name": "box1-n100 arm A curve: 20 checkpoints at n/20 spacing, last checkpoint equals pooled max and mean sigma_d at step n",
+   "ok": true,
+   "detail": "last reported max 6.498641658024958e-05, recomputed 6.498641658024958e-05"
+  },
+  {
+   "name": "box1-n400 log10_C_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.484227689797 [-0.567804069623, -0.387541379711]; reported -0.48422768979682346 [-0.5678040696227229, -0.3875413797110896]"
+  },
+  {
+   "name": "box1-n400 log10_B_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.001911184667 [-0.023682144716, 0.001200227298]; reported -0.0019111846665502625 [-0.02368214471621305, 0.0012002272982833263]"
+  },
+  {
+   "name": "box1-n400 sign count e_C < e_A and e_C > e_A matches, and below + above + ties = 50",
+   "ok": true,
+   "detail": "recomputed 46 below, 4 above; reported 46, 4"
+  },
+  {
+   "name": "box1-n400 median per-pair e of arms A to D matches",
+   "ok": true,
+   "detail": "recomputed {'A': 2.002149438867122e-05, 'B': 1.791625882133566e-05, 'C': 6.191421529587901e-06, 'D': 3.4787623528155744e-14}"
+  },
+  {
+   "name": "box1-n400 arm D floor: median e_A / median e_D at least 1e6",
+   "ok": true,
+   "detail": "ratio 5.755e+08"
+  },
+  {
+   "name": "box1-n400 arm A curve: 20 checkpoints at n/20 spacing, last checkpoint equals pooled max and mean sigma_d at step n",
+   "ok": true,
+   "detail": "last reported max 0.00027100076306214475, recomputed 0.00027100076306214475"
+  },
+  {
+   "name": "box1-n1600 log10_C_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed -0.545184496202 [-0.608372119290, -0.403690346017]; reported -0.5451844962020229 [-0.6083721192901914, -0.4036903460171416]"
+  },
+  {
+   "name": "box1-n1600 log10_B_over_A: median, 95% interval and half-width match",
+   "ok": true,
+   "detail": "recomputed 0.000119256345 [-0.048359924378, 0.003753839139]; reported 0.00011925634504983004 [-0.04835992437775985, 0.00375383913941942]"
+  },
+  {
+   "name": "box1-n1600 sign count e_C < e_A and e_C > e_A matches, and below + above + ties = 50",
+   "ok": true,
+   "detail": "recomputed 47 below, 3 above; reported 47, 3"
+  },
+  {
+   "name": "box1-n1600 median per-pair e of arms A to D matches",
+   "ok": true,
+   "detail": "recomputed {'A': 6.947098746588746e-05, 'B': 7.102868143752248e-05, 'C': 2.3384854983272807e-05, 'D': 1.600003712449943e-13}"
+  },
+  {
+   "name": "box1-n1600 arm D floor: median e_A / median e_D at least 1e6",
+   "ok": true,
+   "detail": "ratio 4.342e+08"
+  },
+  {
+   "name": "box1-n1600 arm A curve: 20 checkpoints at n/20 spacing, last checkpoint equals pooled max and mean sigma_d at step n",
+   "ok": true,
+   "detail": "last reported max 0.0007620448037330756, recomputed 0.0007620448037330756"
+  },
+  {
+   "name": "box1 arm A growth slope 100-400 (two-point, per pair): median and 95% interval match",
+   "ok": true,
+   "detail": "recomputed 1.041090073532 [0.891293055158, 1.197630624574]; reported 1.0410900735318207 [0.891293055158424, 1.1976306245739565]"
+  },
+  {
+   "name": "box1 arm A growth slope 400-1600 (two-point, per pair): median and 95% interval match",
+   "ok": true,
+   "detail": "recomputed 1.019625089028 [0.910862409661, 1.230204366091]; reported 1.0196250890280605 [0.9108624096612428, 1.2302043660907604]"
+  },
+  {
+   "name": "box1 arm A growth slope 100-1600 (two-point, per pair): median and 95% interval match",
+   "ok": true,
+   "detail": "recomputed 1.062401223325 [0.921007722657, 1.125188371864]; reported 1.062401223324624 [0.921007722657432, 1.1251883718639113]"
+  },
+  {
+   "name": "runner-written record bytes match the sha256 in results/extension-run.json",
+   "ok": true,
+   "detail": "ecde0586bc7f3e2a75c8535f2c8cb122b05593426cfbe1a5a2487af0879c291b"
+  },
+  {
+   "name": "every output listed in results/extension-run.json exists (54 .npy plus summary.json)",
+   "ok": true,
+   "detail": "54 .npy listed"
+  },
+  {
+   "name": "receipt input sha256 values appear in results/freeze.json and equal the files on disk",
+   "ok": true,
+   "detail": "6 of 6 in the seal, 6 of 6 equal on disk, receipt returncode 0"
+  },
+  {
+   "name": "decision recomputed from the outputs matches the decision in results/extension-run.json",
+   "ok": true,
+   "detail": "recomputed: H1 supported"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap pairs 0 and 1 in the box999 n100 arm A sigma_d",
+   "rejected": true,
+   "failed_checks": [
+    "box999-n100 arm A: saved sigma_d equals sigma_d recomputed from final and reference positions",
+    "sigma_d recomputed from final and reference positions matches the saved sigma_d in 24 of 24 arrays"
+   ]
+  },
+  {
+   "name": "reorder: reverse the vertex order of pair 3 in the box999 n100 arm C final positions",
+   "rejected": true,
+   "failed_checks": [
+    "box999-n100 arm C: saved sigma_d equals sigma_d recomputed from final and reference positions",
+    "sigma_d recomputed from final and reference positions matches the saved sigma_d in 24 of 24 arrays",
+    "box999-n100 log10_C_over_A: median, 95% interval and half-width match"
+   ]
+  },
+  {
+   "name": "score change: one saved arm A sigma_d value times 1.5",
+   "rejected": true,
+   "failed_checks": [
+    "box999-n100 arm A: saved sigma_d equals sigma_d recomputed from final and reference positions",
+    "sigma_d recomputed from final and reference positions matches the saved sigma_d in 24 of 24 arrays"
+   ]
+  },
+  {
+   "name": "score change: reported primary median plus 0.01 decades",
+   "rejected": true,
+   "failed_checks": [
+    "box999-n100 log10_C_over_A: median, 95% interval and half-width match"
+   ]
+  },
+  {
+   "name": "membership change: pair 0 replaced by a copy of pair 1 in every box999 n100 array",
+   "rejected": true,
+   "failed_checks": [
+    "same pairs and vertices at every step count: the float64 reference at t = 1 agrees across 100, 400 and 1,600 steps",
+    "box999-n100 log10_C_over_A: median, 95% interval and half-width match",
+    "box999-n100 log10_B_over_A: median, 95% interval and half-width match"
+   ]
+  },
+  {
+   "name": "membership change: pair 0 dropped from every box999 n100 array",
+   "rejected": true,
+   "failed_checks": [
+    "54 arrays have the protocol shapes, the arm's state dtype (A, C float32; B, D, ref float64) and finite values"
+   ]
+  },
+  {
+   "name": "label flip: arms A and C swapped at box999 n100",
+   "rejected": true,
+   "failed_checks": [
+    "box999-n100 log10_C_over_A: median, 95% interval and half-width match",
+    "box999-n100 log10_B_over_A: median, 95% interval and half-width match",
+    "box999-n100 sign count e_C < e_A and e_C > e_A matches, and below + above + ties = 50"
+   ]
+  },
+  {
+   "name": "label flip: arms A and B swapped at box999 n100",
+   "rejected": true,
+   "failed_checks": [
+    "54 arrays have the protocol shapes, the arm's state dtype (A, C float32; B, D, ref float64) and finite values"
+   ]
+  }
+ ],
+ "recomputed": {
+  "box999-n100": {
+   "log10_C_over_A": {
+    "median": -1.0525685990054527,
+    "ci95": [
+     -1.1710253648827507,
+     -0.8953054651999972
+    ],
+    "halfwidth": 0.13785994984137673
+   },
+   "log10_B_over_A": {
+    "median": -0.0009435782180450966,
+    "ci95": [
+     -0.0042567112359978,
+     0.004345169308927456
+    ],
+    "halfwidth": 0.0043009402724626285
+   },
+   "median_endpoint": {
+    "A": 5.1401464348277085e-06,
+    "B": 5.005623162375005e-06,
+    "C": 3.9847606076468753e-07,
+    "D": 7.171039239243456e-15
+   },
+   "pairs_C_below_A": 50,
+   "pairs_C_above_A": 0
+  },
+  "box999-n400": {
+   "log10_C_over_A": {
+    "median": -1.0353280337757167,
+    "ci95": [
+     -1.1668196962792807,
+     -0.8549335830906589
+    ],
+    "halfwidth": 0.1559430565943109
+   },
+   "log10_B_over_A": {
+    "median": -0.0008279295720103956,
+    "ci95": [
+     -0.0032534043172140694,
+     0.0023051955407448763
+    ],
+    "halfwidth": 0.002779299928979473
+   },
+   "median_endpoint": {
+    "A": 1.5027644957044772e-05,
+    "B": 1.4457799016777178e-05,
+    "C": 1.2303839056952672e-06,
+    "D": 4.0053728582886737e-14
+   },
+   "pairs_C_below_A": 50,
+   "pairs_C_above_A": 0
+  },
+  "box999-n1600": {
+   "log10_C_over_A": {
+    "median": -1.0328321910223548,
+    "ci95": [
+     -1.2392422469030036,
+     -0.8803672434409191
+    ],
+    "halfwidth": 0.17943750173104223
+   },
+   "log10_B_over_A": {
+    "median": -0.0010929778177389189,
+    "ci95": [
+     -0.005149347143762071,
+     0.0001665587641891067
+    ],
+    "halfwidth": 0.002657952953975589
+   },
+   "median_endpoint": {
+    "A": 6.264103058859584e-05,
+    "B": 6.319139576702108e-05,
+    "C": 5.484704994638368e-06,
+    "D": 1.3466896309520389e-13
+   },
+   "pairs_C_below_A": 50,
+   "pairs_C_above_A": 0
+  },
+  "box999-growth_slope_A": {
+   "100-400": {
+    "median": 0.8193082672066824,
+    "ci95": [
+     0.6769490445171576,
+     1.0129127488834575
+    ]
+   },
+   "400-1600": {
+    "median": 0.9942451326145589,
+    "ci95": [
+     0.7149924387566204,
+     1.1084396398972993
+    ]
+   },
+   "100-1600": {
+    "median": 0.9461738116560472,
+    "ci95": [
+     0.854899308077357,
+     1.0116863398223037
+    ]
+   }
+  },
+  "box1-n100": {
+   "log10_C_over_A": {
+    "median": -0.4833746657654763,
+    "ci95": [
+     -0.5750281516398693,
+     -0.3131371175459412
+    ],
+    "halfwidth": 0.13094551704696406
+   },
+   "log10_B_over_A": {
+    "median": -0.0013534532670904293,
+    "ci95": [
+     -0.01671725356325168,
+     0.009906504765110666
+    ],
+    "halfwidth": 0.013311879164181173
+   },
+   "median_endpoint": {
+    "A": 4.723537613485811e-06,
+    "B": 4.540586214188353e-06,
+    "C": 1.4461257276271037e-06,
+    "D": 8.834915925915659e-15
+   },
+   "pairs_C_below_A": 47,
+   "pairs_C_above_A": 3
+  },
+  "box1-n400": {
+   "log10_C_over_A": {
+    "median": -0.48422768979682346,
+    "ci95": [
+     -0.5678040696227229,
+     -0.3875413797110896
+    ],
+    "halfwidth": 0.09013134495581665
+   },
+   "log10_B_over_A": {
+    "median": -0.0019111846665502625,
+    "ci95": [
+     -0.02368214471621305,
+     0.0012002272982833263
+    ],
+    "halfwidth": 0.012441186007248188
+   },
+   "median_endpoint": {
+    "A": 2.002149438867122e-05,
+    "B": 1.791625882133566e-05,
+    "C": 6.191421529587901e-06,
+    "D": 3.4787623528155744e-14
+   },
+   "pairs_C_below_A": 46,
+   "pairs_C_above_A": 4
+  },
+  "box1-n1600": {
+   "log10_C_over_A": {
+    "median": -0.5451844962020229,
+    "ci95": [
+     -0.6083721192901914,
+     -0.4036903460171416
+    ],
+    "halfwidth": 0.10234088663652491
+   },
+   "log10_B_over_A": {
+    "median": 0.00011925634504983004,
+    "ci95": [
+     -0.04835992437775985,
+     0.00375383913941942
+    ],
+    "halfwidth": 0.026056881758589636
+   },
+   "median_endpoint": {
+    "A": 6.947098746588746e-05,
+    "B": 7.102868143752248e-05,
+    "C": 2.3384854983272807e-05,
+    "D": 1.600003712449943e-13
+   },
+   "pairs_C_below_A": 47,
+   "pairs_C_above_A": 3
+  },
+  "box1-growth_slope_A": {
+   "100-400": {
+    "median": 1.0410900735318207,
+    "ci95": [
+     0.8912930551584238,
+     1.1976306245739576
+    ]
+   },
+   "400-1600": {
+    "median": 1.019625089028061,
+    "ci95": [
+     0.9108624096612435,
+     1.230204366090761
+    ]
+   },
+   "100-1600": {
+    "median": 1.062401223324624,
+    "ci95": [
+     0.9210077226574322,
+     1.1251883718639113
+    ]
+   }
+  },
+  "decision": "H1 supported",
+  "primary_endpoint": -1.0525685990054527,
+  "primary_ci95": [
+   -1.1710253648827507,
+   -0.8953054651999972
+  ]
+ },
+ "not_checked": [
+  "Spearman of the scale-defect predictor against e_B: it needs Mc in float32 and float64, which are not saved outputs",
+  "float32 rounding of the arms (out of the protocol's validation scope)"
+ ],
+ "numpy": "2.5.5",
+ "python": "3.13.14"
+}
