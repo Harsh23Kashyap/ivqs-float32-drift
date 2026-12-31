@@ -97,7 +97,7 @@
 
       <div class="disclosures">
         <details id="about-app">
-          <summary>About this application</summary>
+          <summary>What the pair report includes</summary>
           <div class="panel">
             <p>It replays saved outputs. The only arithmetic done in the browser is the ratio of two saved errors and its log10. For each of the 6 settings (two vertex boxes, three step counts) it holds the error of each pair in each of the four arms, read from the run's saved per-vertex arrays by a build script that stops unless the separate validation passed and the input hashes match. A second script compares every projected value back to those arrays before the site is built.</p>
             <p>The pair shown first is the one whose ratio is closest to the median at the primary setting. Your last setting and pair are kept in this browser's storage when storage is available.</p>
@@ -106,7 +106,7 @@
         </details>
 
         <details id="method">
-          <summary>The paper and its method</summary>
+          <summary>How the paper interpolates between keyframes</summary>
           <div class="panel">
             <p>A VQS transform is a translation v, a unit quaternion q and a uniform scale s, applied to a vertex r as s(q r q<sup>-1</sup>) + v. The standard way to move between two key frames is to interpolate each part separately at every frame: Lerp for v, Slerp for q and an exponential curve for s, then apply the full transform.</p>
             <p>The paper's incremental approach (its equations E.3-1 to E.3-5) fixes the step count first. Per key-frame pair it computes a constant 3 by 3 matrix Mc, which applies one step's rotation and scale, and two translation terms V0 and Vc. Each step is then r<sub>k+1</sub> = Mc r<sub>k</sub> + V<sub>k</sub> and V<sub>k+1</sub> = V<sub>k</sub> + Vc, which is 9 multiplications and 9 additions per vertex. The Lerp, Slerp and exponential scale come out of the recurrence without being evaluated.</p>
