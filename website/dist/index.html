@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Where float32 drift comes from in incremental VQS interpolation</title>
   <meta name="description" content="An independent study of VQS Transformation with an Incremental Approach: a reproduction of its float32 test and a sealed extension on where the drift comes from, with a viewer for the measured key-frame pairs.">
@@ -16,16 +15,17 @@
     <p class="masthead-title">Incremental VQS drift study</p>
     <p class="masthead-source">An independent study of "VQS Transformation with an Incremental Approach" (Xin Li, GameOn-Asia 2007)</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. Check the connection and try again; nothing on this page is computed without them.</p>
+      <p>Couldn’t load the saved results. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app" hidden>
       <div class="split">
         <section class="lead" aria-labelledby="question">
-          <h1 id="question">Where does float32 drift come from when key frames are interpolated step by step?</h1>
+          <h1 id="question">Where does rounding error enter repeated keyframe interpolation?</h1>
+      <p><strong>Keeping the interpolation constants in float64 reduced error in all 50 keyframe pairs, even with the vertices stored in float32.</strong></p>
           <p class="intro">A VQS transform moves a mesh by a translation vector (V), a rotation quaternion (Q) and a uniform scale (S). Between two key frames, the paper computes a few constants once, then updates each vertex with 9 multiplications and 9 additions per step.</p>
 
           <h2>What the paper showed</h2>
@@ -218,5 +218,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of "VQS Transformation with an Incremental Approach" (Xin Li, GameOn-Asia 2007); not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/ivqs-float32-drift">Source and supplied research evidence</a></p></body>
+</body>
 </html>

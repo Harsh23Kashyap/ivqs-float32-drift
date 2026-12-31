@@ -1,5 +1,7 @@
 # Float32 drift in incremental VQS interpolation
 
+[Open the interactive study](https://harsh23kashyap.github.io/ivqs-float32-drift/)
+
 An independent study of "VQS Transformation with an Incremental Approach" (Xin Li, GameOn-Asia 2007); not affiliated with or endorsed by its authors.
 
 ## What this is
