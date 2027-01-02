@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Where float32 drift comes from in incremental VQS interpolation</title>
   <meta name="description" content="An independent study of VQS Transformation with an Incremental Approach: a reproduction of its float32 test and a sealed extension on where the drift comes from, with a viewer for the measured key-frame pairs.">
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +24,7 @@
       <div class="split">
         <section class="lead" aria-labelledby="question">
           <h1 id="question">Where does rounding error enter repeated keyframe interpolation?</h1>
+          <p><a class="opening-jump" href="#sheet">Compare saved keyframe pairs</a></p>
       <p><strong>Keeping the interpolation constants in float64 reduced error in all 50 keyframe pairs, even with the vertices stored in float32.</strong></p>
           <p class="intro">A VQS transform moves a mesh by a translation vector (V), a rotation quaternion (Q) and a uniform scale (S). Between two key frames, the paper computes a few constants once, then updates each vertex with 9 multiplications and 9 additions per step.</p>
 
@@ -39,7 +41,7 @@
           <p class="lead-link"><a href="#method">How the paper's method works</a></p>
         </section>
 
-        <section class="sheet" id="sheet" aria-labelledby="sheet-title">
+        <section class="sheet" id="sheet" tabindex="-1" aria-labelledby="sheet-title">
           <div class="sheet-head">
             <h2 id="sheet-title">The 50 measured key-frame pairs</h2>
             <p class="mode">Replay of saved outputs from the sealed run; every value is read from its saved arrays.</p>
